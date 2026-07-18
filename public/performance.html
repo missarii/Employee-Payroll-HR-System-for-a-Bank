@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Management - Bank HR System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Performance Management</h1>
+      <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+    </header>
+
+    <main>
+      <section class="actions-bar">
+        <button onclick="showCreateReviewModal()" class="btn btn-primary">+ Create Performance Review</button>
+      </section>
+
+      <section class="content-sections">
+        <div class="section">
+          <h2>Performance Reviews</h2>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Review ID</th>
+                  <th>Employee ID</th>
+                  <th>Review Period</th>
+                  <th>Rating</th>
+                  <th>Comments</th>
+                  <th>Reviewed By</th>
+                  <th>Review Date</th>
+                </tr>
+              </thead>
+              <tbody id="reviewsTableBody">
+                <tr><td colspan="7">Loading performance reviews...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Performance Review Modal -->
+  <div id="createReviewModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCreateReviewModal()">&times;</span>
+      <h2>Create Performance Review</h2>
+      <form id="createReviewForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Employee ID</label>
+            <input type="text" name="empId" required placeholder="EMP001">
+          </div>
+          <div class="form-group">
+            <label>Review Period</label>
+            <input type="text" name="reviewPeriod" required placeholder="Q1 2024">
+          </div>
+          <div class="form-group">
+            <label>Rating (1-5)</label>
+            <input type="number" name="rating" min="1" max="5" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Reviewed By</label>
+            <input type="text" name="reviewedBy" required placeholder="EMP001">
+          </div>
+          <div class="form-group">
+            <label>Review Date</label>
+            <input type="date" name="reviewDate" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full-width">
+            <label>Comments</label>
+            <textarea name="comments" rows="4"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" onclick="closeCreateReviewModal()" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/performance.js"></script>
+</body>
+</html>

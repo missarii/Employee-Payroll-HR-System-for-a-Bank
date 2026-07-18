@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Bank HR System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Dashboard</h1>
+    </header>
+
+    <main>
+      <section class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Employees</h3>
+          <p class="stat-number" id="totalEmployees">-</p>
+        </div>
+        <div class="stat-card">
+          <h3>Pending Leaves</h3>
+          <p class="stat-number" id="pendingLeaves">-</p>
+        </div>
+        <div class="stat-card">
+          <h3>Today's Attendance</h3>
+          <p class="stat-number" id="todayAttendance">-</p>
+        </div>
+        <div class="stat-card">
+          <h3>Processed Payrolls</h3>
+          <p class="stat-number" id="processedPayrolls">-</p>
+        </div>
+      </section>
+
+      <section class="recent-activity">
+        <h2>Recent Activity</h2>
+        <div id="activityLog">
+          <p>Loading activity...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    async function loadDashboardStats() {
+      try {
+        const response = await fetch('/api/dashboard/stats');
+        const result = await response.json();
+        
+        if (result.success) {
+          document.getElementById('totalEmployees').textContent = result.data.totalEmployees;
+          document.getElementById('pendingLeaves').textContent = result.data.pendingLeaves;
+          document.getElementById('todayAttendance').textContent = result.data.todayAttendance;
+          document.getElementById('processedPayrolls').textContent = result.data.processedPayrolls;
+        }
+      } catch (error) {
+        console.error('Failed to load dashboard stats:', error);
+      }
+    }
+
+    loadDashboardStats();
+  </script>
+</body>
+</html>

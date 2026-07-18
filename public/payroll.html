@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payroll Management - Bank HR System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Payroll Management</h1>
+      <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+    </header>
+
+    <main>
+      <section class="actions-bar">
+        <button onclick="showCreatePeriodModal()" class="btn btn-primary">+ Create Payroll Period</button>
+      </section>
+
+      <section class="content-sections">
+        <div class="section">
+          <h2>Payroll Periods</h2>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Period ID</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Pay Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="periodsTableBody">
+                <tr><td colspan="6">Loading periods...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Period Modal -->
+  <div id="createPeriodModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCreatePeriodModal()">&times;</span>
+      <h2>Create Payroll Period</h2>
+      <form id="createPeriodForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Period Start Date</label>
+            <input type="date" name="periodStart" required>
+          </div>
+          <div class="form-group">
+            <label>Period End Date</label>
+            <input type="date" name="periodEnd" required>
+          </div>
+          <div class="form-group">
+            <label>Pay Date</label>
+            <input type="date" name="payDate" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" onclick="closeCreatePeriodModal()" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Period</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/payroll.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+PeopleSoft = Enterprise ERP full-stack development platform
+
+===================================================================
+
+
+A normal developer might build a banking system:
+
+Frontend:
+React
+
+Backend:
+Java Spring Boot
+
+Database:
+PostgreSQL
+
+Batch:
+Spring Batch
+
+API:
+REST Controller
+
+--------------------------------------------------------
+
+A PeopleSoft developer builds the same type of system:
+
+Frontend:
+PeopleTools Pages
+
+Backend:
+PeopleCode
+
+Database:
+Oracle
+
+Batch:
+Application Engine
+
+API:
+Integration Broker

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://example.com/hr-payroll"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             targetNamespace="http://example.com/hr-payroll"
+             name="HRPayrollService">
+
+  <!-- Types -->
+  <types>
+    <xsd:schema targetNamespace="http://example.com/hr-payroll">
+      <!-- Employee Request/Response -->
+      <xsd:element name="GetEmployeeRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="empId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="GetEmployeeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="employeeId" type="xsd:string"/>
+            <xsd:element name="firstName" type="xsd:string"/>
+            <xsd:element name="lastName" type="xsd:string"/>
+            <xsd:element name="email" type="xsd:string"/>
+            <xsd:element name="department" type="xsd:string"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Payroll Request/Response -->
+      <xsd:element name="ProcessPayrollRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="periodId" type="xsd:int"/>
+            <xsd:element name="empId" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="ProcessPayrollResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="periodId" type="xsd:int"/>
+            <xsd:element name="processedCount" type="xsd:int"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Leave Request/Response -->
+      <xsd:element name="SubmitLeaveRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="empId" type="xsd:string"/>
+            <xsd:element name="leaveType" type="xsd:string"/>
+            <xsd:element name="startDate" type="xsd:string"/>
+            <xsd:element name="endDate" type="xsd:string"/>
+            <xsd:element name="reason" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="SubmitLeaveResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="leaveRequestId" type="xsd:string"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Performance Review Request/Response -->
+      <xsd:element name="CreatePerformanceReviewRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="empId" type="xsd:string"/>
+            <xsd:element name="reviewPeriod" type="xsd:string"/>
+            <xsd:element name="rating" type="xsd:int"/>
+            <xsd:element name="comments" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="reviewedBy" type="xsd:string"/>
+            <xsd:element name="reviewDate" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="CreatePerformanceReviewResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="reviewId" type="xsd:int"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <!-- Messages -->
+  <message name="GetEmployeeRequestMessage">
+    <part name="parameters" element="tns:GetEmployeeRequest"/>
+  </message>
+
+  <message name="GetEmployeeResponseMessage">
+    <part name="parameters" element="tns:GetEmployeeResponse"/>
+  </message>
+
+  <message name="ProcessPayrollRequestMessage">
+    <part name="parameters" element="tns:ProcessPayrollRequest"/>
+  </message>
+
+  <message name="ProcessPayrollResponseMessage">
+    <part name="parameters" element="tns:ProcessPayrollResponse"/>
+  </message>
+
+  <message name="SubmitLeaveRequestMessage">
+    <part name="parameters" element="tns:SubmitLeaveRequest"/>
+  </message>
+
+  <message name="SubmitLeaveResponseMessage">
+    <part name="parameters" element="tns:SubmitLeaveResponse"/>
+  </message>
+
+  <message name="CreatePerformanceReviewRequestMessage">
+    <part name="parameters" element="tns:CreatePerformanceReviewRequest"/>
+  </message>
+
+  <message name="CreatePerformanceReviewResponseMessage">
+    <part name="parameters" element="tns:CreatePerformanceReviewResponse"/>
+  </message>
+
+  <!-- Port Type -->
+  <portType name="HRPayrollPortType">
+    <operation name="GetEmployee">
+      <input message="tns:GetEmployeeRequestMessage"/>
+      <output message="tns:GetEmployeeResponseMessage"/>
+    </operation>
+
+    <operation name="ProcessPayroll">
+      <input message="tns:ProcessPayrollRequestMessage"/>
+      <output message="tns:ProcessPayrollResponseMessage"/>
+    </operation>
+
+    <operation name="SubmitLeaveRequest">
+      <input message="tns:SubmitLeaveRequestMessage"/>
+      <output message="tns:SubmitLeaveResponseMessage"/>
+    </operation>
+
+    <operation name="CreatePerformanceReview">
+      <input message="tns:CreatePerformanceReviewRequestMessage"/>
+      <output message="tns:CreatePerformanceReviewResponseMessage"/>
+    </operation>
+  </portType>
+
+  <!-- Binding -->
+  <binding name="HRPayrollBinding" type="tns:HRPayrollPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    
+    <operation name="GetEmployee">
+      <soap:operation soapAction="http://example.com/hr-payroll/GetEmployee"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+
+    <operation name="ProcessPayroll">
+      <soap:operation soapAction="http://example.com/hr-payroll/ProcessPayroll"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+
+    <operation name="SubmitLeaveRequest">
+      <soap:operation soapAction="http://example.com/hr-payroll/SubmitLeaveRequest"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+
+    <operation name="CreatePerformanceReview">
+      <soap:operation soapAction="http://example.com/hr-payroll/CreatePerformanceReview"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <!-- Service -->
+  <service name="HRPayrollService">
+    <port name="HRPayrollPort" binding="tns:HRPayrollBinding">
+      <soap:address location="http://localhost:3001/ws/hr-payroll"/>
+    </port>
+  </service>
+
+</definitions>

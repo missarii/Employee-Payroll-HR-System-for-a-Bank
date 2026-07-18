@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regulatory Reports - Bank HR System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Regulatory Reports</h1>
+      <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+    </header>
+
+    <main>
+      <section class="actions-bar">
+        <button onclick="showGenerateReportModal()" class="btn btn-primary">+ Generate Report</button>
+      </section>
+
+      <section class="content-sections">
+        <div class="section">
+          <h2>Generated Reports</h2>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Report Type</th>
+                  <th>Period</th>
+                  <th>Generated Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="reportsTableBody">
+                <tr><td colspan="5">Loading reports...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Generate Report Modal -->
+  <div id="generateReportModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeGenerateReportModal()">&times;</span>
+      <h2>Generate Regulatory Report</h2>
+      <form id="generateReportForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Report Type</label>
+            <select name="reportType" required>
+              <option value="">Select...</option>
+              <option value="PF_DEDUCTION">PF Deduction Report</option>
+              <option value="TAX_DEDUCTION">Tax Deduction Report</option>
+              <option value="PROVIDENT_FUND">Provident Fund Report</option>
+              <option value="LABOR_WELFARE">Labor Welfare Fund Report</option>
+              <option value="SALARY_REGISTER">Salary Register</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Report Period (Start Date)</label>
+            <input type="date" name="reportPeriod" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" onclick="closeGenerateReportModal()" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Generate Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/reports.js"></script>
+</body>
+</html>
