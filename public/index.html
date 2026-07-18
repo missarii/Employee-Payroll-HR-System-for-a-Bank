@@ -3,95 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Employee Payroll & HR System for a Bank</title>
+  <title>Bank HR & Payroll System</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Bank HR & Payroll System</h1>
-      <p class="subtitle">PeopleSoft Stack Implementation</p>
-    </header>
-    
-    <nav class="main-nav">
-      <a href="/dashboard" class="nav-btn">Dashboard</a>
-      <a href="/employees" class="nav-btn">Employees</a>
-      <a href="/payroll" class="nav-btn">Payroll</a>
-      <a href="/leave" class="nav-btn">Leave</a>
-      <a href="/attendance" class="nav-btn">Attendance</a>
-      <a href="/performance" class="nav-btn">Performance</a>
-      <a href="/reports" class="nav-btn">Reports</a>
-    </nav>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Bank HR System</h1>
+        <p>PeopleSoft Stack</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main Menu</div>
+          <a href="/" class="nav-link active">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m7-2l7 7M5 10v10a2 2 0 002 2h10a2 2 0 002-2V10M9 21h6"></path></svg>
+            Home
+          </a>
+          <a href="/dashboard" class="nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+            Dashboard
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">HR Management</div>
+          <a href="/employees" class="nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            Employees
+          </a>
+          <a href="/attendance" class="nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            Attendance
+          </a>
+          <a href="/leave" class="nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+            Leave
+          </a>
+          <a href="/performance" class="nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            Performance
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Finance</div>
+          <a href="/payroll" class="nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Payroll
+          </a>
+          <a href="/reports" class="nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            Reports
+          </a>
+        </div>
+      </nav>
+    </aside>
 
-    <main>
-      <section class="hero">
-        <h2>Welcome to the Employee Payroll & HR System</h2>
-        <p>A comprehensive PeopleSoft-based solution for banking institutions</p>
-      </section>
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content">
+        <section class="hero">
+          <h2>Welcome to Bank HR & Payroll</h2>
+          <p>A comprehensive PeopleSoft-based solution for modern banking institutions</p>
+        </section>
 
-      <section class="features">
-        <div class="feature-card">
-          <h3>Employee Management</h3>
-          <p>Complete employee lifecycle management with PeopleTools</p>
-          <a href="/employees" class="btn">Manage Employees</a>
-        </div>
-        <div class="feature-card">
-          <h3>Payroll Processing</h3>
-          <p>Automated payroll calculations with Application Engine</p>
-          <a href="/payroll" class="btn">Process Payroll</a>
-        </div>
-        <div class="feature-card">
-          <h3>Leave Management</h3>
-          <p>Leave requests and approvals with workflow automation</p>
-          <a href="/leave" class="btn">Manage Leave</a>
-        </div>
-        <div class="feature-card">
-          <h3>Attendance Tracking</h3>
-          <p>Daily attendance monitoring with PeopleCode validations</p>
-          <a href="/attendance" class="btn">Track Attendance</a>
-        </div>
-        <div class="feature-card">
-          <h3>Performance Reviews</h3>
-          <p>Comprehensive performance management system</p>
-          <a href="/performance" class="btn">View Reviews</a>
-        </div>
-        <div class="feature-card">
-          <h3>Regulatory Reports</h3>
-          <p>Banking compliance reports with Oracle PL/SQL</p>
-          <a href="/reports" class="btn">Generate Reports</a>
-        </div>
-      </section>
+        <section class="features">
+          <div class="feature-card">
+            <h3>Employee Management</h3>
+            <p>Complete employee lifecycle from onboarding to separation with digital records</p>
+            <a href="/employees" class="btn btn-primary">Manage Employees</a>
+          </div>
+          <div class="feature-card">
+            <h3>Smart Payroll</h3>
+            <p>Automated payroll processing with tax calculations and direct deposit</p>
+            <a href="/payroll" class="btn btn-primary">Process Payroll</a>
+          </div>
+          <div class="feature-card">
+            <h3>Leave Management</h3>
+            <p>Streamlined leave requests with workflow automation and calendar integration</p>
+            <a href="/leave" class="btn btn-primary">Manage Leave</a>
+          </div>
+          <div class="feature-card">
+            <h3>Attendance Tracking</h3>
+            <p>Real-time attendance monitoring with biometric integration support</p>
+            <a href="/attendance" class="btn btn-primary">Track Attendance</a>
+          </div>
+          <div class="feature-card">
+            <h3>Performance Reviews</h3>
+            <p>360-degree performance management with goal tracking and analytics</p>
+            <a href="/performance" class="btn btn-primary">View Reviews</a>
+          </div>
+          <div class="feature-card">
+            <h3>Compliance Reports</h3>
+            <p>Regulatory reporting for banking compliance and audit readiness</p>
+            <a href="/reports" class="btn btn-primary">Generate Reports</a>
+          </div>
+        </section>
 
-      <section class="tech-stack">
-        <h2>Technology Stack</h2>
-        <div class="tech-grid">
-          <div class="tech-item">
-            <h4>Frontend Layer</h4>
-            <p>PeopleTools<br>Pages, Components, Navigation, Workflows</p>
+        <section class="tech-stack">
+          <h2>Technology Stack</h2>
+          <div class="tech-grid">
+            <div class="tech-item">
+              <h4>Frontend Layer</h4>
+              <p>PeopleTools
+Pages, Components, Navigation, Workflows</p>
+            </div>
+            <div class="tech-item">
+              <h4>Business Logic</h4>
+              <p>PeopleCode
+Validations, Rules, Processes</p>
+            </div>
+            <div class="tech-item">
+              <h4>Database</h4>
+              <p>Oracle Database
+SQL, PL/SQL, Stored Procedures</p>
+            </div>
+            <div class="tech-item">
+              <h4>Batch Processing</h4>
+              <p>Application Engine
+Scheduled Jobs, Payroll Batches</p>
+            </div>
+            <div class="tech-item">
+              <h4>Integration</h4>
+              <p>Integration Broker
+REST APIs, SOAP Services</p>
+            </div>
           </div>
-          <div class="tech-item">
-            <h4>Business Logic</h4>
-            <p>PeopleCode<br>Validations, Rules, Processes</p>
-          </div>
-          <div class="tech-item">
-            <h4>Database</h4>
-            <p>Oracle Database<br>SQL, PL/SQL, Stored Procedures</p>
-          </div>
-          <div class="tech-item">
-            <h4>Batch Processing</h4>
-            <p>Application Engine<br>Scheduled Jobs, Payroll Batches</p>
-          </div>
-          <div class="tech-item">
-            <h4>Integration</h4>
-            <p>Integration Broker<br>REST APIs, SOAP Services</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
+
+      <footer>
+        <p>Employee Payroll & HR System for a Bank | PeopleSoft Stack Architecture | Bank Internal Use Only</p>
+      </footer>
     </main>
-
-    <footer>
-      <p>Employee Payroll & HR System for a Bank | PeopleSoft Stack Architecture | Bank Internal Use Only</p>
-    </footer>
   </div>
 
   <script src="/js/app.js"></script>
