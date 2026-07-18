@@ -2,20 +2,51 @@
 
 A comprehensive simulation of an enterprise-grade Human Capital Management (HCM) system built to demonstrate how a PeopleSoft Developer would implement employee payroll and HR processes for a major banking institution.
 
+---
+
+## 🎯 Purpose
+
+This project serves a dual purpose:
+1. **Working Prototype**: A fully functional HR & Payroll system demonstrating PeopleSoft HCM concepts
+2. **Learning Roadmap**: A comprehensive guide for becoming a PeopleSoft Developer
+
+---
+
 ## 🏦 Project Overview
 
 This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Bank**, managing HR and payroll operations for 10 employees across 6 departments. It replicates real-world banking workflows including leave management, payroll processing with EPF/ETF calculations, attendance tracking, and performance evaluations.
 
 ---
 
-## ✨ Features
+## 🚀 Quick Start
+
+### Demo Credentials
+
+| Role | Username | Password |
+|------|----------|----------|
+| **Employee** | `emp001` | `password` |
+| **Manager** | `mgr001` | `password` |
+| **HR** | `hr001` | `password` |
+| **Admin** | `admin` | `password` |
+
+### How to Run
+
+1. **Clone or download** the project folder
+2. **Open** `index.html` in any modern web browser
+3. **Login** with any demo credential above
+
+**No build process or server required** - It's a static HTML/CSS/JS application.
+
+---
+
+## ✨ Features Implemented
 
 ### 🔐 Authentication & Authorization
 - Role-based login system (Employee, Manager, HR, Admin)
 - Session management with persistent login
 - Secure credential validation
 
-### 👥 Employee Management
+### 👥 Employee Management (HR Module)
 - Complete employee directory with 10+ sample records
 - Personal and employment details
 - Department-based organization
@@ -29,13 +60,13 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
 - Leave history with status tracking
 - Manager comments on approvals/rejections
 
-### ⏰ Attendance Tracking
+### ⏰ Attendance Tracking (Time & Labor)
 - Daily attendance records with status (Present, Absent, Late, Half-day, Overtime)
 - Check-in/Check-out timestamps
 - Working hours calculation
 - Monthly attendance summary with statistics
 
-### 💰 Payroll Processing
+### 💰 Payroll Processing (Payroll for North America)
 - Detailed payslip generation with earnings breakdown
   - Basic Salary, HRA (40%), Special Allowance
   - Transport & Medical Allowances
@@ -49,6 +80,7 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
   - **EPF (Employer) - 12%**
   - **ETF (Employer) - 3%**
 - Net salary calculation with gross-to-net summary
+- Batch payroll processing simulation
 
 ### 📈 Performance Management
 - Quarterly performance reviews
@@ -62,7 +94,7 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
 - Pending leave approvals for team
 - Team attendance tracking
 
-### 📊 HR Reports & Analytics
+### 📊 HR Reports & Analytics (BI Publisher)
 - Headcount by department (visual bar charts)
 - Payroll distribution analysis
 - EPF & ETF contribution reports
@@ -85,14 +117,13 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **HTML5** - Semantic markup and structure
-- **CSS3** - Styling with CSS Grid, Flexbox, custom properties
-- **Vanilla JavaScript (ES6+)** - Application logic, DOM manipulation
-- **No external dependencies** - Pure client-side implementation
+- **HTML5** - Semantic markup and structure (simulates PeopleSoft Pages/Fluid UI)
+- **CSS3** - Styling with CSS Grid, Flexbox, custom properties (simulates PeopleSoft Branding)
+- **Vanilla JavaScript (ES6+)** - Application logic, DOM manipulation (simulates PeopleCode)
 
 ### Backend (Simulated)
-- **JavaScript Module Pattern** - Database abstraction layer
-- **Oracle PeopleSoft HCM Concepts** (simulated):
+- **JavaScript Module Pattern** - Database abstraction layer (simulates Application Engine)
+- **Oracle PeopleSoft HCM Concepts**:
   - PeopleCode-like business logic
   - Application Engine-style batch processing
   - Integration Broker patterns
@@ -120,6 +151,7 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
 ┌─────────────────────────────────────────────────────────────┐
 │                         Presentation Layer                   │
 │                  (HTML/CSS - index.html, styles.css)        │
+│              (Simulates PeopleSoft Fluid UI)                │
 └─────────────────────────────────────────────────────────────┘
                             │
                             ▼
@@ -130,6 +162,7 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
 │  │  Navigation Engine    │  Page Renderers (13 pages)  │    │
 │  │  Event Handlers       │  Business Logic Orchestrator│    │
 │  └─────────────────────────────────────────────────────┘    │
+│              (Simulates PeopleCode + Application Engine)     │
 └─────────────────────────────────────────────────────────────┘
                             │
                             ▼
@@ -141,6 +174,7 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
 │  ├──────────────┼──────────────┼──────────────┼──────────┤  │
 │  │  Departments │  Performance │  Transfers   │ Settings │  │
 │  └──────────────┴──────────────┴──────────────┴──────────┘  │
+│              (Simulates Oracle Database Tables)              │
 └─────────────────────────────────────────────────────────────┘
                             │
                             ▼
@@ -157,61 +191,6 @@ This application simulates **Oracle PeopleSoft HCM** functionality for **ABC Ban
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Component Breakdown
-
-#### 1. **Presentation Layer** (`index.html`, `styles.css`)
-- Single Page Application (SPA) architecture
-- Login screen with demo account instructions
-- Sidebar navigation with role-based menu items
-- Dynamic content area for page rendering
-- Responsive design with mobile support
-
-#### 2. **Application Controller** (`app.js`)
-- **Initialization**: DOMContentLoaded event handling
-- **Authentication**: Login/logout with sessionStorage
-- **Navigation**: Dynamic menu building based on user role
-- **Page Renderers**: 13 specialized renderer functions
-- **Event Management**: Form submissions, button handlers
-- **State Management**: Current user and page tracking
-
-#### 3. **Database Module** (`data.js`)
-- **Module Pattern**: IIFE (Immediately Invoked Function Expression)
-- **Private State**: Encapsulated data arrays
-- **Public API**: Exposed methods for data operations
-- **Data Generation**: Automated attendance record generation
-- **Business Logic**: PAYE tax calculations, payroll processing
-
-### Data Flow
-
-```
-User Login
-    │
-    ▼
-Database.authenticate() → Returns User + Employee
-    │
-    ▼
-showMainApp() → Build Navigation → Render Dashboard
-    │
-    ├─→ Navigate to Page
-    │       │
-    │       ▼
-    │   renderPage(page) → Specific Renderer
-    │       │
-    │       ▼
-    │   HTML Template Generation
-    │       │
-    │       ▼
-    │   DOM Injection + Event Binding
-    │
-    └─→ User Interaction
-            │
-            ▼
-        Database API Methods (CRUD operations)
-            │
-            ▼
-        UI Update / Alert / Re-render
-```
-
 ---
 
 ## 📂 Project Structure
@@ -219,20 +198,20 @@ showMainApp() → Build Navigation → Render Dashboard
 ```
 Employee Payroll & HR System for a Bank/
 │
-├── index.html          # Main application shell
+├── index.html          # Main application shell (PeopleSoft Page)
 │   ├── Login screen
 │   ├── Sidebar navigation
 │   ├── Content area
 │   └── Script includes
 │
-├── styles.css          # Complete styling
+├── styles.css          # Complete styling (PeopleSoft Branding)
 │   ├── CSS Variables (design tokens)
 │   ├── Layout (sidebar, content)
 │   ├── Components (cards, tables, forms)
-│   ├── Utilities (badges, badges, grids)
+│   ├── Utilities (badges, grids)
 │   └── Responsive media queries
 │
-├── data.js             # Database simulation
+├── data.js             # Database simulation (Oracle Tables)
 │   ├── Users (authentication)
 │   ├── Employees (master data)
 │   ├── Departments (org structure)
@@ -243,25 +222,27 @@ Employee Payroll & HR System for a Bank/
 │   ├── Transfers (job history)
 │   └── Settings (configuration)
 │
-└── app.js              # Application logic
-    ├── Authentication
-    ├── Navigation Builder
-    ├── Page Renderers (13 modules)
-    │   ├── Dashboard
-    │   ├── Employees
-    │   ├── Departments
-    │   ├── Profile
-    │   ├── Leave Management
-    │   ├── Attendance
-    │   ├── Payroll
-    │   ├── Performance
-    │   ├── Team (Manager)
-    │   ├── Approvals
-    │   ├── Payroll Run
-    │   ├── Reports
-    │   ├── Transfers
-    │   └── Settings
-    └── Event Handlers
+├── app.js              # Application logic (PeopleCode)
+│   ├── Authentication
+│   ├── Navigation Builder
+│   ├── Page Renderers (13 modules)
+│   │   ├── Dashboard
+│   │   ├── Employees
+│   │   ├── Departments
+│   │   ├── Profile
+│   │   ├── Leave Management
+│   │   ├── Attendance
+│   │   ├── Payroll
+│   │   ├── Performance
+│   │   ├── Team (Manager)
+│   │   ├── Approvals
+│   │   ├── Payroll Run
+│   │   ├── Reports
+│   │   ├── Transfers
+│   │   └── Settings
+│   └── Event Handlers
+│
+└── README.md           # This file (Learning Roadmap)
 ```
 
 ---
@@ -323,55 +304,6 @@ Gross Salary = Basic + HRA (40%) + Special Allowance (15%)
 
 ---
 
-## 🚀 How to Run
-
-1. **Clone or download** the project folder
-2. **Open** `index.html` in any modern web browser
-3. **Login** with demo credentials:
-   - Employee: `emp001` / `password`
-   - Manager: `mgr001` / `password`
-   - HR: `hr001` / `password`
-   - Admin: `admin` / `password`
-
-**No build process or server required** - It's a static HTML/CSS/JS application.
-
----
-
-## 🎯 Use Cases Demonstrated
-
-1. **Employee Self-Service**: Profile viewing, leave application, payslip access
-2. **Manager Workflow**: Team oversight, leave approvals
-3. **HR Operations**: Employee directory, payroll processing, report generation
-4. **Payroll Processing**: End-of-month salary calculation with statutory deductions
-5. **Compliance**: EPF/ETF calculations, tax deductions
-6. **Performance Management**: Review cycles and rating tracking
-
----
-
-## 🔧 Configuration
-
-System settings can be found in the **Settings** page (Admin access):
-- Company name
-- Currency (LKR)
-- PAYE tax thresholds
-- EPF/ETF rates
-- Working hours
-- Overtime multiplier
-
----
-
-## 📊 Sample Data
-
-The system includes:
-- **10 Employees** across 6 departments
-- **6 Departments** with budgets and locations
-- **8 Leave Requests** in various statuses (Pending, Approved, Rejected)
-- **5 Performance Reviews** for Q2 2026
-- **3 Job Transfer Records**
-- Auto-generated **attendance records** for current month
-
----
-
 ## 🎨 UI/UX Features
 
 - Professional banking system aesthetic
@@ -389,7 +321,7 @@ The system includes:
 
 | This Application | Real PeopleSoft Component |
 |------------------|---------------------------|
-| data.js | Oracle Database Tables |
+| data.js | Oracle Database Tables (PS_EMPLOYEE, PS_PAYROLL, etc.) |
 | app.js | PeopleCode + Application Engine |
 | HTML pages | PeopleSoft Pages (Fluid UI) |
 | CSS styling | PeopleSoft Branding |
@@ -400,20 +332,433 @@ The system includes:
 
 ---
 
-## 📝 License
+## 📊 Sample Data
+
+The system includes:
+- **10 Employees** across 6 departments
+- **6 Departments** with budgets and locations
+- **8 Leave Requests** in various statuses (Pending, Approved, Rejected)
+- **5 Performance Reviews** for Q2 2026
+- **3 Job Transfer Records**
+- Auto-generated **attendance records** for current month
+
+---
+
+# 📚 PeopleSoft Developer Roadmap
+
+To become a **PeopleSoft Developer**, you need to learn the PeopleSoft ecosystem rather than only a programming language. Since you already have a software engineering background (Java, React, backend, databases), the transition is mainly learning **PeopleTools + PeopleSoft architecture**.
+
+---
+
+## 1. Learn ERP Fundamentals
+
+Understand how large organizations use ERP systems.
+
+### Learn:
+
+* HR Management (HCM)
+* Payroll
+* Finance (General Ledger, Accounts Payable)
+* Procurement
+* Employee lifecycle
+
+### Example Workflow:
+
+```text
+Employee joins bank
+        |
+        ▼
+HR creates employee record
+        |
+        ▼
+Payroll calculates salary
+        |
+        ▼
+Finance records payment
+        |
+        ▼
+Bank transfers salary
+```
+
+---
+
+## 2. Learn PeopleSoft Architecture
+
+Understand these components:
+
+```text
+PeopleSoft Application
+        |
+        |
+   PeopleTools
+        |
+        |
++----------------+
+| Application UI |
+| PeopleCode     |
+| App Engine     |
+| Integration    |
++----------------+
+        |
+        ▼
+ Oracle Database
+```
+
+### Key Components:
+
+| Component | Purpose |
+|-----------|---------|
+| **PeopleTools** | Development environment and framework |
+| **PeopleCode** | Programming language for business logic |
+| **Application Engine** | Batch processing engine |
+| **Integration Broker** | SOAP/REST API connectivity |
+| **BI Publisher** | Enterprise reporting |
+| **Process Scheduler** | Job scheduling and automation |
+
+---
+
+## 3. Learn PeopleTools
+
+Main skills:
+
+### PeopleSoft Application Designer
+
+Used for creating:
+
+* Records (database tables)
+* Pages
+* Components
+* Menus
+* Application Packages
+
+### Example:
+
+```text
+Employee Payroll Page
+
+Fields:
+-----------------
+Employee ID
+Name
+Basic Salary
+Tax
+Net Salary
+-----------------
+
+Save Button
+     |
+     ▼
+PeopleCode Validation
+     |
+     ▼
+Oracle Database
+```
+
+---
+
+## 4. Learn PeopleCode
+
+PeopleCode is the main programming language.
+
+### Learn:
+
+* Variables
+* Functions
+* Events
+* Classes
+* Application Packages
+* Error handling
+
+### Example:
+
+```peoplecode
+Local number &bonus;
+
+&bonus = EMPLOYEE.SALARY.Value * 0.10;
+
+EMPLOYEE.BONUS.Value = &bonus;
+```
+
+### PeopleCode vs JavaScript Comparison:
+
+| Concept | JavaScript | PeopleCode |
+|---------|-----------|------------|
+| Variable | `let x = 10;` | `Local number &x = 10;` |
+| Object | `obj.method()` | `&obj.Method()` |
+| Array | `[1,2,3]` | `CreateArrayAny(1,2,3)` |
+| If statement | `if (x > 5)` | `IF x > 5 Then` |
+| Loop | `for (let i=0; i<10; i++)` | `For &i = 1 To 10` |
+
+---
+
+## 5. Learn Oracle SQL / PL-SQL
+
+PeopleSoft heavily depends on Oracle databases.
+
+### Learn:
+
+```sql
+SELECT *
+FROM PS_EMPLOYEE
+WHERE EMPL_STATUS = 'A';
+```
+
+and:
+
+* Stored procedures
+* Views
+* Indexes
+* Performance tuning
+
+### Key PeopleSoft Tables:
+
+```sql
+-- Employee master data
+PS_EMPLOYEES
+
+-- Job information
+PS_JOBINFO
+
+-- Payroll records
+PS_PAY_OFFSET
+
+-- Personal information
+PS_PERSONAL_DATA
+
+-- Department information
+PS_DEPT_TBL
+```
+
+---
+
+## 6. Learn Application Engine
+
+Used for large background processes.
+
+### Examples:
+
+* Monthly payroll processing
+* Employee data migration
+* Financial calculations
+
+### Example:
+
+```text
+Application Engine
+
+START
+ |
+Load Employees
+ |
+Calculate Salary
+ |
+Update Payroll Table
+ |
+Generate Report
+ |
+END
+```
+
+### Application Engine Structure:
+
+```peoplecode
+/* AE Step 1: Load Data */
+SQLExec("SELECT * FROM PS_EMPLOYEES WHERE EMPL_STATUS = 'A'", &emplId, &name, &salary);
+
+/* AE Step 2: Process */
+&gross = &salary * 1.4;
+
+/* AE Step 3: Save */
+SQLExec("UPDATE PS_PAY_OFFSET SET GROSS_PAY = :1 WHERE EMPLID = :2", &gross, &emplId);
+```
+
+---
+
+## 7. Learn Integration Broker
+
+For connecting PeopleSoft with external systems.
+
+### Example:
+
+```text
+PeopleSoft HR
+       |
+       |
+ REST API
+       |
+       ▼
+Bank Core System
+       |
+       ▼
+Salary Payment
+```
+
+### Learn:
+
+* REST APIs
+* SOAP services
+* JSON/XML messages
+* Message Queuing
+
+### Example Integration:
+
+```peoplecode
+/* Create REST Service */
+%IntBroker.CreateRestService("GET", "/employee/:id", "GetEmployee");
+
+/* Handler */
+Local string &emplId = %Request.GetParameter("id");
+Local string &json = GetEmployeeJSON(&emplId);
+
+%Response.SetContentType("application/json");
+%Response.Write(&json);
+```
+
+---
+
+## 8. Practice With a Banking Project
+
+Build a mini project:
+
+### Bank Employee Management System
+
+#### Modules:
+
+```
+Bank HR System
+
+Features:
+✓ Employee Registration
+✓ Salary Management
+✓ Leave Management
+✓ Payroll Calculation
+✓ Loan Deduction
+✓ Salary Reports
+✓ External Bank API Integration
+```
+
+#### Technology:
+
+```
+PeopleSoft HCM
+PeopleCode
+Oracle Database
+Application Engine
+Integration Broker
+BI Publisher
+```
+
+---
+
+## 9. Certifications (Optional)
+
+Useful certifications:
+
+* Oracle PeopleSoft HCM
+* Oracle PeopleTools
+* Oracle Database SQL
+
+---
+
+## 🛤️ Career Path
+
+```
+PeopleSoft Developer
+        |
+        ▼
+Senior PeopleSoft Developer
+        |
+        ▼
+PeopleSoft Technical Consultant
+        |
+        ▼
+PeopleSoft Solution Architect
+        |
+        ▼
+ERP Enterprise Architect
+```
+
+---
+
+## 💡 For Software Engineers Transitioning to PeopleSoft
+
+Your existing skills are highly valuable:
+
+| Your Current Skills | PeopleSoft Equivalent |
+|---------------------|----------------------|
+| Java/Spring Boot | PeopleCode/Application Engine |
+| REST APIs | Integration Broker |
+| SQL/PL-SQL | Oracle Database + PeopleSoft SQL |
+| React/Angular | PeopleSoft Fluid UI |
+| Git/Version Control | PeopleSoft Projects |
+| Testing (JUnit) | PeopleSoft Test Framework |
+| CI/CD | PeopleSoft Change Assistant |
+
+### What You Need to Learn:
+
+1. **PeopleTools** - The development IDE (like Eclipse for Java)
+2. **PeopleCode** - Similar to Java/VB syntax
+3. **PeopleSoft Data Model** - PS_ tables and record fields
+4. **ERP Business Processes** - HR, Payroll, Finance workflows
+5. **Application Engine** - Batch processing like Spring Batch
+6. **Integration Broker** - APIs like Spring Boot REST controllers
+
+### What's Already Easy:
+
+- Database design and SQL
+- API development and integration
+- Business logic implementation
+- Testing and debugging
+- System architecture understanding
+- Version control and deployment
+
+---
+
+## 📚 Learning Resources
+
+### Official Oracle Documentation
+- [Oracle PeopleSoft Documentation](https://docs.oracle.com/cd/E25905_01/index.htm)
+- [PeopleTools 8.60](https://docs.oracle.com/en/applications/peoplesoft/2023/)
+
+### Books
+- "PeopleSoft for the Oracle DBA"
+- "PeopleSoft PeopleCode: A Complete Guide"
+- "Oracle PeopleSoft Financial Management"
+
+### Communities
+- Oracle Communities (forums.oracle.com)
+- LinkedIn PeopleSoft Groups
+- PeopleSoft Tipster Blog
+- Oracle Learning Library
+
+---
+
+## 📝 Notes
+
+This project demonstrates how a PeopleSoft Developer would:
+1. Design relational data models (PS_ tables)
+2. Implement business logic in PeopleCode-style JavaScript
+3. Create batch processing workflows (payroll runs - Application Engine)
+4. Build approval workflows (leave management)
+5. Generate statutory reports (EPF/ETF contributions - BI Publisher)
+6. Integrate multiple HR modules into a cohesive system
+
+The architecture follows enterprise patterns suitable for large-scale banking applications handling 15,000+ employees across 300+ branches.
+
+---
+
+## 🔗 Repository
+
+**GitHub**: https://github.com/missarii/Employee-Payroll-HR-System-for-a-Bank
+
+---
+
+## 📄 License
 
 This is an educational demonstration project simulating PeopleSoft HCM functionality for learning purposes.
 
 ---
 
-## 👨‍💻 Developer Notes
+## 👨‍💻 Author
 
-This project demonstrates how a PeopleSoft Developer would:
-1. Design relational data models
-2. Implement business logic in PeopleCode-style JavaScript
-3. Create batch processing workflows (payroll runs)
-4. Build approval workflows (leave management)
-5. Generate statutory reports (EPF/ETF contributions)
-6. Integrate multiple HR modules into a cohesive system
-
-The architecture follows enterprise patterns suitable for large-scale banking applications handling 15,000+ employees across 300+ branches.
+Built as a comprehensive example of PeopleSoft HCM development for ABC Bank, demonstrating real-world banking HR and payroll workflows.
